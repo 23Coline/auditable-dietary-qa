@@ -167,7 +167,7 @@ The authoritative configuration is [`config.json`](config.json); the shared call
 | Role | Configured model | Work | Credential env var |
 | --- | --- | --- | --- |
 | generator | hy4-flash | Generate A answers and not-covered statements, producing A.jsonl; reorganization makes no new calls | HY4_API_KEY |
-| verifier | deepseek-flash | Per-claim semantic judgment; C per-request answer check; one evidence recovery; re-verification of recovered claims | DEEPSEEK_API_KEY |
+| verifier | deepseek-v4.1-flash-1017 | Per-claim semantic judgment; C per-request answer check; one evidence recovery; re-verification of recovered claims | DEEPSEEK_API_KEY |
 | judge | qwen4-max | Independently judge answerability, acceptability of the final answer, and the three-way status of kept claims | DASHSCOPE_API_KEY |
 
 - **Verifier model version**: `deepseek-flash` in `config.json` is **DeepSeek-V4.1-Flash-1017**.
