@@ -1,0 +1,1 @@
+写入 C_judged_v2.jsonl：55 题，judge=llm:qwen4-max，模式=evidence，workers=4，状态={'valid': 55, 'invalid': 0, 'failed': 0, 'skipped': 0}，有效判定 55 题，可接受 54 题

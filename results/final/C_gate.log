@@ -1,0 +1,3 @@
+写入 C.jsonl：55 题，arm=C；删句 153，保留 271，作答 46，拒答 8，澄清 1
+命中规则：QA_answer=31，QA_need_information=1，QA_no_direct_answer=8，QA_partial_answer=15
+[提示] 门控策略尚未在 dev 上定稿。

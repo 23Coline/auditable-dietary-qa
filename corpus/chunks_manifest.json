@@ -1,0 +1,20 @@
+{
+  "page": {
+    "chunks": 201,
+    "avg_chars": 557.0,
+    "min_chars": 24,
+    "max_chars": 1529,
+    "p50_chars": 563,
+    "header_chunks": 58,
+    "file": "chunks_page.jsonl"
+  },
+  "para": {
+    "chunks": 479,
+    "avg_chars": 233.7,
+    "min_chars": 24,
+    "max_chars": 356,
+    "p50_chars": 272,
+    "header_chunks": 99,
+    "file": "chunks_para.jsonl"
+  }
+}

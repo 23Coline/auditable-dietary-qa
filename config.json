@@ -1,0 +1,70 @@
+{
+  "bank_version": "final_v2",
+  "split_seed": 20261209,
+  "split_dev_n": 14,
+  "models": {
+    "generator": {
+      "model": "hy4-flash",
+      "api_base": "https://tokenlink.woa.com/openapi/v1",
+      "api_key_env": "HY4_API_KEY",
+      "temperature": 0,
+      "price_per_1m_prompt": 0.0,
+      "price_per_1m_completion": 0.0
+    },
+    "verifier": {
+      "model": "deepseek-flash",
+      "api_base": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "temperature": 0,
+      "price_per_1m_prompt": 0.0,
+      "price_per_1m_completion": 0.0
+    },
+    "judge": {
+      "model": "qwen4-max",
+      "api_base": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "temperature": 0,
+      "price_per_1m_prompt": 0.0,
+      "price_per_1m_completion": 0.0
+    }
+  },
+  "k_values": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "gen_k": 16,
+  "chunk_configs": [
+    "page",
+    "para"
+  ],
+  "para_max_chars": 300,
+  "para_min_chars": 60,
+  "abstain": {
+    "vague_terms": [
+      "偏高",
+      "偏低",
+      "有点",
+      "有些",
+      "差不多",
+      "不太好",
+      "不太对",
+      "清淡",
+      "适量",
+      "一般",
+      "大概",
+      "稍微",
+      "比较高",
+      "比较低"
+    ],
+    "tuned_on": "dev",
+    "tuned_at": null,
+    "finalized_on_dev": false
+  },
+  "verify_mode": "auto",
+  "verify_threshold": 0.7,
+  "bootstrap_n": 10000,
+  "seed": 20261208
+}

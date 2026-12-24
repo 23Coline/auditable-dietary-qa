@@ -1,0 +1,11 @@
+{
+  "config": "page",
+  "chunks": 201,
+  "avg_chars": 557.0,
+  "k": 16,
+  "retriever": "bm25-char2",
+  "questions": 69,
+  "bank_version": "final_v2",
+  "bank_sha256": "1f3b4119ebc4b46f9ed1374005293e880fb30f788c551135e89f67ae0eacc57d",
+  "bank_title": "食养问答实验题面"
+}

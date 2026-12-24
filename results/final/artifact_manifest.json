@@ -1,0 +1,102 @@
+{
+  "schema_version": "final_v2_complete_outputs",
+  "experiment": "final_v2",
+  "questions": 55,
+  "scope": "Stage outputs of one complete final experiment; original inputs include only questions and source documents, and generated/verified artifacts are not counted as external inputs.",
+  "model_calls_during_reorganization": 0,
+  "stage_views_note": "A.jsonl/B.jsonl are field-projection views of existing real records, not regenerated outputs and not a claim to have recovered unsaved verbatim raw API responses; raw records and historical usage information are not fabricated.",
+  "stages": {
+    "A.jsonl": {
+      "description": "A generation stage view: per-question records from A_verified with verification_mode and claims[].verification removed; answers, claim text, citations, retrieval, and record metadata are preserved; the generator was not re-called.",
+      "records": 55,
+      "sha256": "389e0ac56316e1aa49655a8f51401b33cf9cb477fcad18cef93acf5366387b25"
+    },
+    "A_verified.jsonl": {
+      "description": "Complete raw output of A generation plus the initial verifier, keeping all passing and failing candidate claims; only renamed and moved, bytes unchanged.",
+      "records": 55,
+      "sha256": "e371917b4191d90d8162451bd9026e6a3ceabd0ce257c40434f2ab08287eccdf"
+    },
+    "B.jsonl": {
+      "description": "B answer stage view: B_judged_v2 with evidence_judgment and models.judge_v2 removed, everything else preserved; not newly generated.",
+      "records": 55,
+      "sha256": "45fee022efb0c5a3e773c025039a979243796f46f99658160cf1d4f4ae71aed1"
+    },
+    "C.jsonl": {
+      "description": "Raw output of C with the additional verifier question check, evidence recovery, recovered-sentence verification, and gate; bytes unchanged.",
+      "records": 55,
+      "sha256": "22581930c2e03cb807ebd971ca936d59e2e4232ba99f7b6215dbdeddea5f883b"
+    },
+    "A_judged_v2.jsonl": {
+      "description": "Raw output of the independent judge on A; bytes unchanged.",
+      "records": 55,
+      "sha256": "013db1899dcd83ade8425f47b3d7dd4f407e0b88a904d6f5e55e208d2c4d0ed7"
+    },
+    "B_judged_v2.jsonl": {
+      "description": "Raw output of the independent judge on B; bytes unchanged.",
+      "records": 55,
+      "sha256": "c158ed01e1eb740277c224e96042edc150979e3f6d91f68b79aaa567efa24837"
+    },
+    "C_judged_v2.jsonl": {
+      "description": "Raw output of the independent judge on C; bytes unchanged.",
+      "records": 55,
+      "sha256": "c03537567f6ce6d12c3bd7fe4b095988f13f2c9fb747f1861b439a7d583b3e07"
+    }
+  },
+  "summary": "summary_required/run_metrics.json",
+  "coverage_policy": {
+    "basis": "question_type",
+    "required_types": [
+      "answerable",
+      "partially_answerable",
+      "partial"
+    ],
+    "excluded_types": [
+      "unanswerable",
+      "ambiguous"
+    ],
+    "required_questions": 46,
+    "note": "partial is a compatibility label for partially answerable; this question bank actually uses partially_answerable. The numerator counts only action=answer within the fixed answerable set; judge category is not used to adjust the denominator."
+  },
+  "relocations": {
+    "results/repair-c_20261213_001002_734116/A_judged_v2.jsonl": {
+      "path": "A_judged_v2.jsonl",
+      "sha256": "013db1899dcd83ade8425f47b3d7dd4f407e0b88a904d6f5e55e208d2c4d0ed7"
+    },
+    "results/repair-c_20261213_001002_734116/C_judge.log": {
+      "path": "C_judge.log",
+      "sha256": "b56f56461f495675508a082469229b08fc2071f1555c2e9ea12e4d40f744c9ca"
+    },
+    "results/repair-c_20261213_001002_734116/C_gate.log": {
+      "path": "C_gate.log",
+      "sha256": "31f52cf4f6b5e6196c50558806fb675d7ebfc8545e87b17d2bf42d635874408e"
+    },
+    "results/repair-c_20261213_001002_734116/B_judged_v2.jsonl": {
+      "path": "B_judged_v2.jsonl",
+      "sha256": "c158ed01e1eb740277c224e96042edc150979e3f6d91f68b79aaa567efa24837"
+    },
+    "results/repair-c_20261213_001002_734116/C.jsonl": {
+      "path": "C.jsonl",
+      "sha256": "22581930c2e03cb807ebd971ca936d59e2e4232ba99f7b6215dbdeddea5f883b"
+    },
+    "results/repair-c_20261213_001002_734116/C_judged_v2.jsonl": {
+      "path": "C_judged_v2.jsonl",
+      "sha256": "c03537567f6ce6d12c3bd7fe4b095988f13f2c9fb747f1861b439a7d583b3e07"
+    },
+    "results/source_demo/index.html": {
+      "path": "source_demo/index.html",
+      "sha256": "fed5c81d39e21eb864c73f1b9f0b7f378e87634c7b969d83ac094c176e0c1080"
+    },
+    "inputs/A_judged_v2.jsonl": {
+      "path": "A_judged_v2.jsonl",
+      "sha256": "013db1899dcd83ade8425f47b3d7dd4f407e0b88a904d6f5e55e208d2c4d0ed7"
+    },
+    "inputs/C_source_verified.jsonl": {
+      "path": "A_verified.jsonl",
+      "sha256": "e371917b4191d90d8162451bd9026e6a3ceabd0ce257c40434f2ab08287eccdf"
+    },
+    "inputs/B_judged_v2.jsonl": {
+      "path": "B_judged_v2.jsonl",
+      "sha256": "c158ed01e1eb740277c224e96042edc150979e3f6d91f68b79aaa567efa24837"
+    }
+  }
+}

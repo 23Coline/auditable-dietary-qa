@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "final_v2 evidence-QA run log",
+  "type": "object",
+  "required": ["question_id", "answer", "claims", "retrieved", "decision"],
+  "properties": {
+    "question_id": {"type": "string", "pattern": "^Q[0-9]{3}$"},
+    "arm": {"enum": ["A0", "A", "B", "C"]},
+    "run_id": {"type": "string"},
+    "answer": {"type": "string"},
+    "models": {
+      "type": "object",
+      "properties": {
+        "generator": {"type": ["string", "null"]},
+        "verifier": {"type": ["string", "null"]},
+        "judge": {"type": ["string", "null"]},
+        "judge_v2": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "retrieved": {"type": "array", "items": {"type": "object"}},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "text", "citations"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "text": {"type": "string"},
+          "citations": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+          "verification": {"type": "object"}
+        }
+      }
+    },
+    "decision": {"type": "object", "required": ["action"], "properties": {"action": {"enum": ["answer", "abstain", "clarify"]}}},
+    "evidence_judgment": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["valid", "invalid", "failed", "skipped"]},
+        "category": {"enum": ["supported", "partial", "should_abstain", null]},
+        "answer_acceptable": {"type": ["boolean", "null"]},
+        "reason": {"type": "string"},
+        "judge": {"type": "string"},
+        "claim_verdicts": {"type": "array", "items": {"type": "object", "required": ["claim_id", "verdict"], "properties": {"claim_id": {"type": "string"}, "verdict": {"enum": ["entailed", "contradicted", "insufficient"]}}}}
+      }
+    }
+  }
+}
