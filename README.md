@@ -1,4 +1,4 @@
-# final_v2: Dietary-Guideline QA Evidence Experiment
+# Dietary-Guideline QA Evidence Experiment
 
 This project evaluates evidence-grounded question answering on four dietary guidelines. A is the baseline RAG system, B drops claims that fail verification, and C adds an answer-sufficiency check, evidence recovery, and an answer-or-abstain gate. All three share the same retrieval and generation. The final comparison reports five metrics on 55 held-out questions.
 
@@ -27,7 +27,7 @@ C's overall answer count, 46/55, is distinct from its coverage of 43/46.
 ## 2. Directory Layout and Data Boundaries
 
 ```text
-final_v2/
+final/
 ├── README.md
 ├── DATA_CARD.md                data sources, permissions, provenance, and split checks
 ├── run_final_v2.py             repair-c / judge / summary entry point
