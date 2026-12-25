@@ -2,13 +2,18 @@
 
 This project evaluates evidence-grounded question answering on four dietary guidelines. A is the baseline RAG system, B drops claims that fail verification, and C adds an answer-sufficiency check, evidence recovery, and an answer-or-abstain gate. All three share the same retrieval and generation. The final comparison reports five metrics on 55 held-out questions.
 
+## Try the Offline Demo
+
+**[Open the demo file on GitHub](results/final/source_demo/index.html)** → select **Download raw file**, then open the downloaded `index.html` in your browser. The GitHub file view shows the source; the downloaded file runs the interactive demo. No installation, server, internet connection, or API key is needed after download.
+
+**Start with Q001:** search for `Q001` and click a sentence in Arm C's answer to see the highlighted source excerpt, guideline, and PDF page. For an example of over-abstention, search for `Q046`.
+
 ## 1. Final Results and Entry Points
 
 - [Data card](DATA_CARD.md): sources, permissions, question provenance, the frozen split, and duplicate checks.
 - [Final results](results/final/): generation, verification, three-arm answers, and independent judge records.
 - [Five-metric summary](results/final/summary_required/report_runs.md) and [per-question metrics](results/final/summary_required/run_metrics.json): metric definitions, numerators, and denominators.
 - [Human sample audit](results/final/manual_sample_audit.md): eight held-out cases, with human and judge agreement on seven (87.5%). This result is separate from the full-set automated metrics.
-- [Offline source-inspection demo](results/final/source_demo/index.html): evidence for retained claims.
 - [Artifact manifest](results/final/artifact_manifest.json): stage relationships and file checksums.
 
 | Arm | Span recall | Claim support (answered) | Citation completeness | Answered error rate | Coverage |
